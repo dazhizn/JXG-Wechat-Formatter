@@ -1,0 +1,80 @@
+node_modules/
+.DS_Store
+data.json
+.card-ai-cover-cache.json
+*.bak
+workspace.json
+xgplayer/
+*.zip
+coverage/
+
+# Environment and sensitive files
+.env
+.env.*
+*.env
+
+# Logs and runtime databases
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.db
+*.sqlite*
+
+# Local review notes and scratchpads
+review.md
+*review*.md
+HANDOVER-*.md
+baseline-before.log
+ClaudeFix.md
+OBSIDIAN_REVIEW_*.md
+OBSIDIAN_COMMUNITY_REVIEW_FIXES.md
+*_review.txt
+*_review
+
+# Internal design and product specs
+DESIGN.md
+PRODUCT.md
+
+# Local docs are scratch space (not tracked)
+docs/
+
+# Local skill, assistant and editor directories
+.codex/
+.claude/
+.cursor/
+.vscode/
+.idea/
+
+# Generated vendored dependencies
+lib/markdown-it.min.js
+lib/highlight.min.js
+lib/mathjax-plugin.js
+
+# Generated runtime output (rebuilt by npm run build; local install package is built from working tree)
+/main.js
+/services/generated-embedded-deps.js
+
+# Local assistant / tool working dirs (memory logs, review boards, screenshots)
+.openprd/
+.workbuddy/
+.qoder/
+
+.alma-snapshots
+
+# HyperFrames promo project (large local renders)
+videos/
+
+# Local caches, temp files and secrets
+.eslintcache
+*.tmp
+*.temp
+*.pem
+*.key
+*.p12
+*.local
+Thumbs.db
+
+# Local acceptance artifacts and review evidence (never published)
+LOCAL_ACCEPTANCE_REPORT.md
+reports/

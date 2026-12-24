@@ -1,0 +1,55 @@
+{
+  "note": "Auto-maintained by scripts/check-file-size-baseline.mjs. Values are frozen upper bounds for first-party source files at or above the soft limit. Without a matching entry in `waivers`, this check never lets a file grow past its bound and `--update` can only lower bounds, add newly-qualifying files, or prune deleted files.",
+  "waiverNote": "`waivers` is the only sanctioned escape hatch for raising a bound. Each entry needs `max` (the new ceiling, must be >= the intended value) and `reason` (>= 10 chars). Adding one is an explicit, reviewable decision: the diff is the audit trail. Entries whose reason is missing or too short are ignored, and the bound stays frozen.",
+  "softLimit": 800,
+  "files": {
+    "converter.js": 1492,
+    "services/ai-layout/generation.js": 1030,
+    "services/ai-layout/prompt-context.js": 927,
+    "services/article-image-assets.js": 1067,
+    "services/card-themes.js": 861,
+    "services/obsidian-triplet-renderer-images.js": 813,
+    "services/obsidian-triplet-renderer.js": 946,
+    "services/wechat-html-cleaner.js": 799,
+    "styles/ai-layout.css": 835,
+    "styles/style-panel.css": 762,
+    "styles/wechat-settings.css": 797,
+    "views/converter/ai-layout-debug.js": 923,
+    "views/converter/ai-layout-panel.js": 1041,
+    "views/converter/core.js": 1160,
+    "views/converter/settings-panel.js": 790
+  },
+  "generatedBytes": {
+    "main.js": 2207000,
+    "services/ai-layout-runtime/generated-skills.js": 52200,
+    "services/generated-embedded-deps.js": 428120,
+    "styles.css": 300000
+  },
+  "waivers": {
+    "main.js": {
+      "max": 2207000,
+      "reason": "修复未闭合 $$ 吞正文与价格文本误判，统一行内 dollar 公式边界判断，保留宿主 MathJax 导出链路所需的回归代码。",
+      "date": "2026-12-13"
+    },
+    "services/ai-layout-runtime/generated-skills.js": {
+      "max": 52200,
+      "reason": "AI 排版内置技能快照随技能库增长。预留约 10% 余量，避免每新增一个技能都触发上限告警。",
+      "date": "2026-10-16"
+    },
+    "services/generated-embedded-deps.js": {
+      "max": 428120,
+      "reason": "任务列表悬挂缩进统一为主题共享常量，嵌入式主题生成物同步增加约 114 字节。",
+      "date": "2026-12-13"
+    },
+    "styles.css": {
+      "max": 300000,
+      "reason": "新增卡片模式公众号图片消息草稿弹窗（账号、标题/配文、页选择、进度与 uncertain 状态），在当前 ~289.4KB 基础上预留约 1% 余量。",
+      "date": "2026-12-12"
+    },
+    "views/converter/core.js": {
+      "max": 1160,
+      "reason": "视图生命周期只在这里：侧栏最小宽度锁、顶栏高度监听与样式设置双栏布局必须在 onOpen/onClose 各加调用，能力本体分别落在 pane-min-width.js / header-height.js / settings-layout.js。",
+      "date": "2026-12-23"
+    }
+  }
+}

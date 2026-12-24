@@ -1,0 +1,488 @@
+/*
+## 核心功能
+
+转换器顶部工具栏与动作按钮的视觉样式
+
+## 输入
+
+接收 Obsidian DOM 结构、插件视图类名、发布弹窗状态和主题变量。
+
+## 输出
+
+输出 CSS 选择器、布局规则、颜色变量和响应式表现。
+
+## 定位
+
+位于 styles/，是样式源文件；构建后汇总到 styles.css，禁止只改生成样式。
+
+## 依赖
+
+关键依赖：Obsidian 主题变量、插件 DOM class 命名和对应 views/ 结构。
+
+## 维护规则
+
+- 修改逻辑后同步更新本文件说明书，并检查 styles 的文件夹 README 是否仍准确。
+- 保持职责边界清晰，跨层行为优先通过既有服务、视图或测试 helper 协作。
+*/
+
+/* ========================================
+   品牌头部（对齐 JXG 系列工具：Image Creator / Image Manager）
+   渐变 Logo 磁贴 + 标题 + 副标题
+   ======================================== */
+.apple-jxg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 8px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.apple-jxg-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.apple-jxg-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #5b21b6 0%, #4f46e5 55%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
+}
+
+.apple-jxg-logo svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* 左侧 Ribbon 品牌图标：与品牌头部磁贴内图标统一为 22px（高于 Obsidian 默认 --icon-m） */
+.jxg-brand-ribbon .svg-icon {
+  --icon-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.apple-jxg-brand-text {
+  min-width: 0;
+}
+
+.apple-jxg-title {
+  font-size: var(--font-ui-medium, 15px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--text-normal, var(--apple-primary));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apple-jxg-subtitle {
+  margin-top: 2px;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted, var(--apple-secondary));
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========================================
+   顶部工具栏（Preview Header）
+   单行：文档标识 · 模式分段 · 次要操作 · 主操作
+   窄面板（容器 < 640px）：主操作回到首行，模式分段与次要操作下沉第二行
+   ======================================== */
+.apple-preview-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 14px 10px;
+  box-sizing: border-box;
+  background: var(--background-primary, var(--apple-background));
+  flex-shrink: 0;
+  z-index: 200;
+}
+
+/* 与 JXG Image Manager 一致：分割线左右各内缩 14px，与正文对齐 */
+.apple-preview-header::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 1px;
+  background: var(--background-modifier-border, var(--apple-border));
+  pointer-events: none;
+}
+
+.apple-preview-header > .apple-toolbar-title {
+  flex: 0 1 auto;
+  max-width: 34%;
+  min-width: 0;
+}
+
+.apple-toolbar-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.apple-toolbar-doc-name {
+  font-size: var(--font-ui-small, 13px);
+  font-weight: 600;
+  color: var(--text-normal, var(--apple-primary));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+/* 模式分段 + 次要操作：宽面板共享第一行，窄面板整体换行 */
+.apple-preview-header-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 34px;
+  transition: opacity 0.15s ease;
+}
+
+.apple-preview-header-bottom.hidden {
+  display: none;
+}
+
+/* 模式切换：JXG 系列同款分段（浅灰轨道 + 白底选中页签） */
+.apple-preview-mode-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-m, 8px);
+  background-color: var(--background-secondary, var(--apple-surface));
+  flex-shrink: 0;
+}
+
+.apple-preview-header .apple-preview-mode-segment .apple-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  margin: 0;
+  border: none;
+  border-radius: var(--radius-s, 6px);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--text-muted, var(--apple-secondary));
+  font-family: inherit;
+  font-size: var(--font-ui-small, 13px);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.apple-preview-header .apple-preview-mode-segment .apple-mode-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.apple-preview-header .apple-preview-mode-segment .apple-mode-btn:hover {
+  color: var(--text-normal, var(--apple-primary));
+  background-color: color-mix(in srgb, var(--text-normal, var(--apple-primary)) 6%, transparent);
+}
+
+.apple-preview-header .apple-preview-mode-segment .apple-mode-btn:focus-visible {
+  outline: 2px solid var(--interactive-accent, var(--apple-accent));
+  outline-offset: 1px;
+}
+
+.apple-preview-header .apple-preview-mode-segment .apple-mode-btn.active {
+  background-color: var(--background-primary, #ffffff);
+  color: var(--text-normal, var(--apple-primary));
+  font-weight: 600;
+  box-shadow: var(--shadow-s, 0 1px 2px rgba(0, 0, 0, 0.08));
+}
+
+.theme-dark .apple-preview-header .apple-preview-mode-segment .apple-mode-btn.active {
+  background-color: color-mix(in srgb, var(--text-normal) 16%, transparent);
+  color: var(--text-normal);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-normal) 16%, transparent);
+}
+
+.apple-mode-btn-label {
+  display: inline-block;
+}
+
+/* 次要操作按钮组 */
+.apple-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.apple-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: var(--radius-s, 6px);
+  background-color: transparent;
+  color: var(--text-muted, var(--apple-secondary));
+  cursor: pointer;
+  flex-shrink: 0;
+  appearance: none;
+}
+
+.apple-preview-header .apple-icon-btn:hover {
+  background-color: var(--background-modifier-hover, var(--interactive-hover, var(--apple-surface)));
+  color: var(--text-normal, var(--apple-primary));
+}
+
+.apple-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.apple-icon-btn:focus-visible {
+  outline: 2px solid var(--interactive-accent, var(--apple-accent));
+  outline-offset: 1px;
+}
+
+/* 选中态：柔和强调色底 + 边框，与 JXG 系列选中态一致（不再用大块实心蓝） */
+.apple-preview-header .apple-icon-btn.active {
+  background-color: color-mix(in srgb, var(--interactive-accent, var(--apple-accent)) 12%, transparent);
+  color: var(--interactive-accent, var(--apple-accent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--interactive-accent, var(--apple-accent)) 35%, transparent);
+}
+
+.apple-icon-btn.is-copying {
+  color: var(--interactive-accent, var(--apple-accent));
+  background-color: transparent;
+}
+
+.apple-preview-header .apple-icon-btn.is-copying:hover {
+  color: var(--interactive-accent, var(--apple-accent));
+  background-color: var(--background-modifier-hover, var(--interactive-hover, var(--apple-surface)));
+}
+
+.apple-copy-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  box-sizing: border-box;
+  animation: apple-copy-spinner-rotate 0.7s linear infinite;
+}
+
+@keyframes apple-copy-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.apple-icon-btn.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.apple-icon-btn.is-disabled:hover {
+  background-color: transparent;
+  color: var(--text-muted, var(--apple-secondary));
+}
+
+/* 主操作：JXG 系列同款强调色实心按钮（对齐「生成图片」CTA） */
+.apple-preview-header .apple-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  height: 34px;
+  padding: 0 14px;
+  margin-left: 2px;
+  border: none;
+  border-radius: var(--radius-m, 8px);
+  background-color: var(--interactive-accent, var(--apple-accent));
+  color: var(--text-on-accent, #ffffff);
+  font-family: inherit;
+  font-size: var(--font-ui-small, 13px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.apple-primary-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.apple-preview-header .apple-primary-btn:hover {
+  background-color: var(--interactive-accent-hover, var(--apple-accent-hover, var(--interactive-accent, var(--apple-accent))));
+  color: var(--text-on-accent, #ffffff);
+}
+
+.apple-preview-header .apple-primary-btn:active {
+  opacity: 0.88;
+}
+
+.apple-preview-header .apple-primary-btn:focus-visible {
+  outline: 2px solid var(--interactive-accent, var(--apple-accent));
+  outline-offset: 2px;
+}
+
+.apple-preview-header .apple-primary-btn.hidden {
+  display: none;
+}
+
+.apple-primary-label {
+  display: inline-block;
+  letter-spacing: 0.01em;
+}
+
+/* 窄面板：首行「文档名 + 主操作」，第二行「模式分段 + 次要操作」 */
+@container apple-pane (max-width: 639px) {
+  .apple-jxg-header {
+    padding: 12px 12px 6px;
+  }
+
+  .apple-preview-header {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding: 2px 12px 10px;
+  }
+
+  .apple-preview-header::after {
+    left: 12px;
+    right: 12px;
+  }
+
+  .apple-preview-header > .apple-toolbar-title {
+    order: 1;
+    flex: 1 1 0;
+    max-width: none;
+  }
+
+  .apple-preview-header > .apple-primary-btn {
+    order: 2;
+  }
+
+  .apple-preview-header-bottom {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+  }
+}
+
+/* 移动端 Obsidian：固定两行紧凑布局（触控目标不低于 32px） */
+.apple-converter-container.apple-converter-mobile .apple-jxg-header {
+  padding: 12px 12px 6px;
+}
+
+.apple-converter-container.apple-converter-mobile .apple-preview-header {
+  flex-wrap: wrap;
+  row-gap: 6px;
+  padding: 2px 10px 10px;
+  gap: 6px;
+}
+
+.apple-converter-container.apple-converter-mobile .apple-preview-header::after {
+  left: 10px;
+  right: 10px;
+}
+
+.apple-converter-container.apple-converter-mobile .apple-preview-header > .apple-toolbar-title {
+  order: 1;
+  flex: 1 1 0;
+  max-width: none;
+}
+
+.apple-converter-container.apple-converter-mobile .apple-preview-header > .apple-primary-btn {
+  order: 2;
+  height: 34px;
+}
+
+.apple-converter-container.apple-converter-mobile .apple-preview-header-bottom {
+  order: 3;
+  flex: 1 0 100%;
+  width: 100%;
+}
+
+.apple-converter-container.apple-converter-mobile .apple-mode-btn {
+  height: 30px;
+  padding: 0 10px;
+}
+
+.apple-converter-container.apple-converter-mobile .apple-icon-btn {
+  width: 32px;
+  height: 32px;
+}
+
+.apple-converter-container.apple-converter-mobile .apple-ai-layout-overlay {
+  top: var(--apple-header-height, 92px);
+  left: clamp(10px, 3.2vw, 16px);
+  right: clamp(10px, 3.2vw, 16px);
+  width: auto;
+  max-height: calc(100% - var(--apple-header-height, 92px) - max(8px, env(safe-area-inset-bottom)));
+  border-radius: 14px;
+  border: 1px solid var(--apple-border);
+  box-shadow:
+    0 16px 36px -24px rgba(0, 0, 0, 0.38),
+    0 4px 14px rgba(0, 0, 0, 0.1);
+  padding: 12px 12px calc(24px + env(safe-area-inset-bottom)) 12px;
+  scrollbar-gutter: stable;
+}
+
+.apple-converter-container.apple-converter-mobile .apple-ai-layout-overlay.is-loading {
+  left: 0;
+  right: 0;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* 针对 13 寸笔记本等较矮视口，压缩顶栏留出更多预览空间 */
+@media (max-height: 760px) {
+  .apple-jxg-header {
+    padding-top: 10px;
+    padding-bottom: 6px;
+  }
+
+  .apple-preview-header {
+    padding-bottom: 8px;
+    row-gap: 4px;
+  }
+}

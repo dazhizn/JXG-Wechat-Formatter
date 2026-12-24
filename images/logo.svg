@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="JXG WeChat Formatter">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d6964"/>
+      <stop offset="1" stop-color="#09464e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.25" cy="0.18" r="0.8">
+      <stop offset="0" stop-color="#78dcbe" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#78dcbe" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip"><rect x="0" y="0" width="512" height="512" rx="115"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
+    <rect x="0" y="0" width="512" height="512" fill="url(#glow)"/>
+    <circle cx="256" cy="180" r="81" fill="none" stroke="#facd60" stroke-opacity="0.28" stroke-width="8"/>
+    <circle cx="256" cy="180" r="73" fill="#facd60"/>
+    <path d="M-4 352 C 70 322, 150 344, 232 372 C 300 396, 366 382, 516 330 L 516 516 L -4 516 Z" fill="#f4fbf7" fill-opacity="0.95"/>
+    <path d="M-4 420 C 80 390, 160 418, 244 436 C 316 452, 392 426, 516 380 L 516 516 L -4 516 Z" fill="#7ed3be"/>
+    <path d="M-4 468 C 84 450, 170 470, 252 478 C 326 486, 408 468, 516 442 L 516 516 L -4 516 Z" fill="#177c6c"/>
+    <path d="M388 70 L 402 106 L 438 120 L 402 134 L 388 170 L 374 134 L 338 120 L 374 106 Z" fill="#fff1c8"/>
+    <path d="M430 38 L 438 58 L 458 66 L 438 74 L 430 94 L 422 74 L 402 66 L 422 58 Z" fill="#fff1c8" fill-opacity="0.85"/>
+  </g>
+</svg>

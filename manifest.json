@@ -1,0 +1,10 @@
+{
+	"id": "jxg-wechat-formatter",
+	"name": "JXG WeChat Formatter",
+	"version": "2.0.3",
+	"minAppVersion": "1.14.5",
+	"description": "WeChat Official Account article formatting, live preview, knowledge card export, and draft sync, with support for image message drafts and optional AI layout enhancement.",
+	"author": "JxgAI",
+	"authorUrl": "https://github.com/dazhizn",
+	"isDesktopOnly": true
+}

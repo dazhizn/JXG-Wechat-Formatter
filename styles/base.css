@@ -1,0 +1,153 @@
+/*
+## 核心功能
+
+插件基础布局、变量和通用控件样式
+
+## 输入
+
+接收 Obsidian DOM 结构、插件视图类名、发布弹窗状态和主题变量。
+
+## 输出
+
+输出 CSS 选择器、布局规则、颜色变量和响应式表现。
+
+## 定位
+
+位于 styles/，是样式源文件；构建后汇总到 styles.css，禁止只改生成样式。
+
+## 依赖
+
+关键依赖：Obsidian 主题变量、插件 DOM class 命名和对应 views/ 结构。
+
+## 维护规则
+
+- 修改逻辑后同步更新本文件说明书，并检查 styles 的文件夹 README 是否仍准确。
+- 保持职责边界清晰，跨层行为优先通过既有服务、视图或测试 helper 协作。
+*/
+
+/**
+ * 🍎 Apple Style Formatter - 样式表
+ * 极简、优雅、专业的苹果风格排版
+ */
+
+/* ========================================
+   全局变量 - 苹果配色系统
+   ======================================== */
+:root {
+  /* 核心配色 (Light Mode) */
+  --apple-primary: #1d1d1f;
+  --apple-secondary: #6e6e73;
+  --apple-tertiary: #86868b;
+  --apple-background: #ffffff;
+  --apple-surface: #f5f5f7;
+
+  /* 强调色 */
+  --apple-accent: #0071e3;
+  --apple-accent-hover: #0077ed;
+
+  /* 语义色 */
+  --apple-success: #34c759;
+  --apple-warning: #ff9500;
+  --apple-error: #ff3b30;
+  --apple-purple: #8b5cf6;
+
+  /* 代码配色 */
+  --apple-code-text: #c7254e;
+  --apple-code-bg: #f5f5f7;
+  --apple-code-block-bg: #fafafa;
+  --apple-code-block-border: #e8e8ed;
+
+  /* 边框和分隔线 */
+  --apple-divider: #d2d2d7;
+  --apple-border: #e8e8ed;
+
+  /* 间距 */
+  --apple-spacing-xs: 4px;
+  --apple-spacing-sm: 8px;
+  --apple-spacing-md: 16px;
+  --apple-spacing-lg: 24px;
+  --apple-spacing-xl: 32px;
+  --apple-spacing-xxl: 48px;
+
+  /* 圆角 */
+  --apple-radius-sm: 4px;
+  --apple-radius-md: 8px;
+  --apple-radius-lg: 12px;
+
+  /* 字体 */
+  --apple-font-text: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', 'PingFang SC', Arial, sans-serif;
+  --apple-font-code: 'SF Mono', Menlo, Monaco, Consolas, monospace;
+}
+
+/* 渲染沙箱：让 Obsidian 的异步后处理器（如 Mermaid）认为节点已可见。 */
+.owc-triplet-render-host {
+  position: fixed;
+  left: -100000px;
+  top: 0;
+  width: 720px;
+  pointer-events: none;
+  z-index: -1;
+  contain: layout style;
+}
+
+/* ========================================
+   深色模式适配 (Dark Mode)
+   ======================================== */
+.theme-dark {
+  --apple-primary: #dcddde;
+  --apple-secondary: #b3b3b3;
+  --apple-tertiary: #5c5c5c;
+  --apple-background: var(--background-primary);
+  --apple-surface: var(--background-secondary);
+  --apple-border: var(--background-modifier-border);
+  --apple-divider: var(--background-modifier-border);
+
+  --apple-code-text: #ff6b6b;
+  --apple-code-bg: #2d2d2d;
+  --apple-code-block-bg: #1e1e1e;
+  --apple-code-block-border: #333;
+  --apple-purple: #a78bfa;
+}
+
+/* ========================================
+   视图容器
+   ======================================== */
+.apple-converter-container {
+  --apple-loading-accent: #7c3aed;
+  /* 检查器宽度：与预览让位共用同一变量，窄双栏下按比例收缩，给手机预览留空间 */
+  --apple-inspector-width: clamp(268px, 40%, 300px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--apple-background);
+  font-family: var(--apple-font-text);
+  color: var(--apple-primary);
+  position: relative; /* 为悬浮层提供定位上下文 */
+  container-type: inline-size; /* 供顶栏换行 / 检查器让位的容器查询 */
+  container-name: apple-pane;
+}
+
+/* 顶到侧栏上沿：宿主 `.workspace-leaf-content .view-content` 的默认内边距是 (0,2,0)，
+   必须用同级以上的选择器盖掉，品牌头部才能与 JXG 系列工具顶部对齐。 */
+.workspace-leaf-content .view-content.apple-converter-container {
+  padding: 0;
+}
+
+.apple-converter-container .hidden,
+.apple-converter-container [hidden] {
+  display: none;
+}
+
+/* ========================================
+   侧栏宽度下限（views/converter/pane-min-width.js 负责加类）
+   ======================================== */
+/* 用户拖的是侧栏，所以闸门必须下在侧栏上：这里用 min-width 盖住 Obsidian
+   写进来的行内 width（拖窄时宽度被顶住不动），内容层不再需要自己抗裁切。
+   实测：面板 396px 时机身刚好放得下，380px 起出现横向滚动 → 取 400。
+   窄窗口兜底：给自己留 360px 编辑区的余量，避免小窗下侧栏把正文挤没。
+   `mod-sidedock` 是左右侧栏共有的类（Obsidian 同时还会加 mod-left/right-split），
+   限定它既能挡住主编辑区误伤，也省掉写两遍选择器。 */
+.workspace-split.mod-sidedock.owc-pane-min-width:not(.is-sidedock-collapsed) {
+  min-width: min(var(--owc-pane-min-width, 400px), calc(100vw - 360px));
+}
+
