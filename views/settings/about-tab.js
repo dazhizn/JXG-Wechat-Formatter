@@ -86,7 +86,7 @@ export function renderAboutSettingsTab(tabInstance, containerEl) {
   const linksContainer = headerEl.createDiv({ cls: 'apple-settings-about-links' });
 
   const linkItems = [
-    { label: '版本发布', icon: 'refresh-cw', url: `${repoUrl}/releases` },
+    { label: '检查更新', icon: 'refresh-cw', url: `${repoUrl}/releases` },
     { label: 'GitHub 仓库', icon: 'star', url: repoUrl },
     { label: '使用文档', icon: 'book-open', url: docsUrl },
     { label: '问题反馈', icon: 'message-square', url: issuesUrl },
