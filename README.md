@@ -121,11 +121,11 @@ npm run scan:guard # 静态风险扫描
 - 维护方式：觉醒谷团队提供维护支持；
 - 公开仓库：<https://github.com/dazhizn/JXG-WeChat-Formatter>，仅用于源码托管与 Release 安装包分发；
 
-## 开源来源与许可证
+## 🤝贡献与许可
 
 - MIT 许可全文与原版权声明见 [LICENSE](./LICENSE)；
 - 上游项目信息、修改说明与第三方依赖许可见 [NOTICE.md](./NOTICE.md)；
-- 觉醒谷二次开发部分版权归 JxgAI（觉醒谷）所有，同样以 MIT License 发布。
+- 觉醒谷二次开发部分版权归 JxgAI（觉醒谷）所有，同样以 [MIT License] 发布。
 
 ## 致谢
 
