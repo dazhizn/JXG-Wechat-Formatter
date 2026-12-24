@@ -1,6 +1,8 @@
 # NOTICE
 
 
+
+
 ## 本项目的修改
 
 - 品牌重塑：中文名「觉醒谷 AI 公众号创作与发布助手」、英文名「JXG WeChat Formatter」、开发者 JxgAI、全新 Logo 与插件图标；
