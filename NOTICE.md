@@ -1,17 +1,5 @@
 # NOTICE
 
-## 上游项目
-
-本插件（JXG WeChat Formatter）基于以下开源项目二次开发：
-
-- 项目：`obsidian-wechat-converter`
-- 仓库：<https://github.com/davidlam-oss/obsidian-wechat-converter>
-- 上游版本：`v2.13.2`
-- 原作者：林小卫 (DavidLam)
-- 许可证：MIT License
-- 版权声明：`Copyright (c) 2026 林小卫 (DavidLam)`
-
-上游 MIT 许可全文与版权声明保留于根目录 `LICENSE` 文件。
 
 ## 本项目的修改
 
