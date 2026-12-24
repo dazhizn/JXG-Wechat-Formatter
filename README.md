@@ -110,7 +110,7 @@ npm run scan:guard # 静态风险扫描
 - 入口：`input.js`，打包配置：`esbuild.config.mjs`；
 - 样式源文件在 `styles/`，通过 `npm run generate:styles` 汇总到 `styles.css`；
 - 完整验收：`npm run review:guard`（lint、静态扫描、体积基线、样式校验、构建产物校验、Vitest、打包与发布包校验）；
-- 详细发布步骤见 [RELEASING.md](./RELEASING.md)，变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
+- 详细发布步骤见 [RELEASING.md](./RELEASING.md)。
 
 ## 致谢
 
