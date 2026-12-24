@@ -2,7 +2,7 @@
 
 本文件说明 JXG WeChat Formatter 的版本管理与 GitHub 发布流程。
 
-> **发布范围**：本项目为觉醒谷内部使用与课程学员交付项目，**不参与 Obsidian 社区插件市场**，不向 <https://community.obsidian.md> 提交插件，也不申请社区目录上架。GitHub 仓库仅用于源码托管与 Release 安装包分发。
+> **发布范围**：本项目为觉醒谷内部使用与课程学员交付项目，GitHub 仓库仅用于源码托管与 Release 安装包分发。
 
 ## 版本与平台元数据
 
@@ -64,5 +64,4 @@ gh release create 2.0.3 main.js manifest.json styles.css jxg-wechat-formatter.zi
 ## 分发与安装
 
 - 分发内容为 `jxg-wechat-formatter.zip`（或直接提供 `main.js`、`manifest.json`、`styles.css`），下载地址见 <https://github.com/dazhizn/JXG-WeChat-Formatter/releases>；
-- 接收方将文件放入 `<Vault>/.obsidian/plugins/jxg-wechat-formatter/` 后重启 Obsidian 并启用；
-- 不提供社区市场搜索安装入口，也不对外发布「已上架社区市场」类说明。
+- 接收方将文件放入 `<Vault>/.obsidian/plugins/jxg-wechat-formatter/` 后重启 Obsidian 并启用。

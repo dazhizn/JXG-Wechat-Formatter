@@ -3,12 +3,12 @@
 </p>
 
 <h1 align="center">JXG WeChat Formatter</h1>
-<p align="center"><strong>觉醒谷</strong> · 微信公众号排版与发布助手 · 公众号：觉醒谷</p>
+<p align="center"><strong>JXG</strong> · 图文创作助手</p>
 <p align="center">在 Obsidian 中完成微信公众号文章排版、知识卡片导出、图片消息草稿与公众号草稿同步。</p>
 
 ---
 
-## 产品定位
+## 产品
 
 本插件只围绕**微信公众号内容生产与草稿管理**：
 
@@ -62,9 +62,9 @@
 
 > 系统要求：桌面版 Obsidian（Windows / macOS / Linux），最低版本 `1.14.5`。本插件使用桌面端 Node.js / Electron 能力，不支持移动端。
 
-### 安装方式（GitHub Release 分发，无社区市场版本）
+### 安装方式
 
-本项目**不参与 Obsidian 社区插件市场**，无法通过「设置 → 第三方插件 → 浏览」搜索安装。使用以下方式之一：
+本项目使用以下方式之一进行安装：
 
 1. 从 [GitHub Releases](https://github.com/dazhizn/JXG-WeChat-Formatter/releases) 下载 `jxg-wechat-formatter.zip` 并解压（或单独下载 `main.js`、`manifest.json`、`styles.css`），或克隆仓库后执行 `npm install && npm run build` 自行构建；
 2. 在目标 Vault 下创建目录 `<Vault>/.obsidian/plugins/jxg-wechat-formatter/`；
@@ -124,17 +124,14 @@ npm run scan:guard # 静态风险扫描
 - 当前版本：`2.0.3`，插件 ID：`jxg-wechat-formatter`；
 - 维护方式：觉醒谷内部维护，用于内部使用与课程学员交付；
 - 公开仓库：<https://github.com/dazhizn/JXG-WeChat-Formatter>，仅用于源码托管与 Release 安装包分发；
-- **不参与 Obsidian 社区插件市场**：不提交社区目录、不申请上架，也不提供社区市场安装方式。
 
 ## 开源来源与许可证
-
-本插件基于林小卫 (DavidLam) 的开源项目 `obsidian-wechat-converter`（MIT License）二次开发，保留其排版转换、公式、图片处理与 AI 排版等基础能力，并按觉醒谷产品定位重构品牌、界面与功能范围。
 
 - MIT 许可全文与原版权声明见 [LICENSE](./LICENSE)；
 - 上游项目信息、修改说明与第三方依赖许可见 [NOTICE.md](./NOTICE.md)；
 - 觉醒谷二次开发部分版权归 JxgAI（觉醒谷）所有，同样以 MIT License 发布。
 
-## 联系与致谢
+## 致谢
 
 - 开发者：JxgAI（觉醒谷创始人：大智）
 - 仓库：<https://github.com/dazhizn/JXG-WeChat-Formatter>

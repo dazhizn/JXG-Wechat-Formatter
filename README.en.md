@@ -62,7 +62,7 @@ npm run scan:guard
 
 ## License & Attribution
 
-This plugin is a derivative work of `obsidian-wechat-converter` (MIT License) by 林小卫 (DavidLam); the original formatting, math, image processing, and AI layout capabilities are retained while branding, UI, and feature scope are rebuilt for the JXG product. Modifications by JxgAI (觉醒谷) are released under the MIT License.
+This plugin retains the original formatting, math, image processing, and AI layout capabilities while branding, UI, and feature scope are rebuilt for the JXG product. Modifications by JxgAI (觉醒谷) are released under the MIT License.
 
 - Full MIT license text and original copyright notice: [LICENSE](./LICENSE)
 - Upstream project information, modification details, and third-party dependency licenses: [NOTICE.md](./NOTICE.md)
