@@ -115,14 +115,7 @@ npm run scan:guard # 静态风险扫描
 - 完整验收：`npm run review:guard`（lint、静态扫描、体积基线、样式校验、构建产物校验、Vitest、打包与发布包校验）；
 - 详细发布步骤见 [RELEASING.md](./RELEASING.md)，变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
-## 许可
-
-本项目基于 MIT License 开源，完整保留上游版权声明与许可条款。
-- **分发**：源码与 Release 安装包统一由公开仓库发布，正式安装包以 Release 资产为准：<https://github.com/dazhizn/JXG-WeChat-Formatter>；
-- **许可**：MIT License，全文见 [LICENSE](./LICENSE)；
-
-
 ## 致谢
 
 - **贡献**：JxgAI技术团队
-- **仓库**：<https://github.com/dazhizn/JXG-WeChat-Formatter>
+- **许可**：MIT License，全文见 [LICENSE](./LICENSE)
