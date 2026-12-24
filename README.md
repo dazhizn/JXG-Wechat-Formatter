@@ -118,7 +118,7 @@ npm run scan:guard # 静态风险扫描
 ## 许可
 
 本项目基于 MIT License 开源，完整保留上游版权声明与许可条款。
-
+- **分发**：源码与 Release 安装包统一由公开仓库发布，正式安装包以 Release 资产为准：<https://github.com/dazhizn/JXG-WeChat-Formatter>；
 - **许可**：MIT License，全文见 [LICENSE](./LICENSE)；
 
 
