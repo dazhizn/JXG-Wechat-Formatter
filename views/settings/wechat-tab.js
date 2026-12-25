@@ -38,14 +38,13 @@ import {
   APPLE_STYLE_VIEW,
   fetchCurrentPublicIp,
   writeClipboardText,
-  GITHUB_REPOSITORY_URL,
 } from '../apple-style-view-shared.js';
 import { renderSectionHeader } from './section-header.js';
 import { resolveCustomCssSource } from '../../services/custom-css-source.js';
 import { compileCustomCss } from '../../services/custom-css-compiler.js';
 
-const WECHAT_ACCOUNT_SETUP_GUIDE_URL = `${GITHUB_REPOSITORY_URL}#wechat-account-setup`;
-const CUSTOM_CSS_GUIDE_URL = `${GITHUB_REPOSITORY_URL}#custom-css`;
+const WECHAT_ACCOUNT_SETUP_GUIDE_URL = 'https://dazhizn666.feishu.cn/docx/SOAfdh1GMot9EHxIK8FcM86RnJd?from=from_copylink';
+const CUSTOM_CSS_GUIDE_URL = 'https://dazhizn666.feishu.cn/docx/NPy2d9vxYoFQugxtgw5c1Xw7nTc?from=from_copylink';
 
 
 /**

@@ -38,7 +38,8 @@
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-const REPO_URL = 'https://github.com/dazhizn/JXG-WeChat-Formatter';
+const WECHAT_GUIDE_URL = 'https://dazhizn666.feishu.cn/docx/SOAfdh1GMot9EHxIK8FcM86RnJd?from=from_copylink';
+const CUSTOM_CSS_GUIDE_URL = 'https://dazhizn666.feishu.cn/docx/NPy2d9vxYoFQugxtgw5c1Xw7nTc?from=from_copylink';
 
 const { createObsidianLikeElement } = require('./helpers/obsidian-dom.js');
 const { loadInputModule } = require('./helpers/input-module.cjs');
@@ -189,13 +190,13 @@ describe('AppleStyleSettingTab settings rendering - smoke test', () => {
     expect(accountGuideLink).not.toBeNull();
     expect(accountGuideLink?.textContent).toContain('查看图文指南 →');
     expect(accountGuideLink?.href).toBe(
-      `${REPO_URL}#wechat-account-setup`
+      WECHAT_GUIDE_URL
     );
 
     accountGuideLink?.click();
 
     expect(plugin.openExternalUrl).toHaveBeenCalledWith(
-      `${REPO_URL}#wechat-account-setup`
+      WECHAT_GUIDE_URL
     );
 
     const customCssGuideDescription = globalThis.__obsidianSettingInstancesRegistry.find(
@@ -208,13 +209,13 @@ describe('AppleStyleSettingTab settings rendering - smoke test', () => {
     const customCssGuideLink = customCssGuideDescription?.querySelector('a');
     expect(customCssGuideLink?.classList.contains('apple-settings-guide-link')).toBe(true);
     expect(customCssGuideLink?.href).toBe(
-      `${REPO_URL}#custom-css`
+      CUSTOM_CSS_GUIDE_URL
     );
 
     customCssGuideLink.click();
 
     expect(plugin.openExternalUrl).toHaveBeenCalledWith(
-      `${REPO_URL}#custom-css`
+      CUSTOM_CSS_GUIDE_URL
     );
   });
 

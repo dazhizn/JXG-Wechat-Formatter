@@ -50,7 +50,7 @@ import { showEditAiProviderModal } from "./ai-provider-modal.js";
 import { renderSectionHeader } from "./section-header.js";
 import { AI_CARD_COVER_STYLES } from "../../services/card-ai-image.js";
 
-export const UNSPLASH_API_KEY_GUIDE_URL = "https://unsplash.com/developers";
+export const UNSPLASH_API_KEY_GUIDE_URL = "https://dazhizn666.feishu.cn/docx/XV9zd2cdYouCZ8xePsTckmcNnif?from=from_copylink";
 
 /**
  * 安全打开外部链接
