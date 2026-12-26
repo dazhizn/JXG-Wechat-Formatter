@@ -1,10 +1,20 @@
 <p align="center">
-  <img src="images/icon.png" alt="JXG WeChat Formatter" width="112" />
+  <img src="images/icon.png" alt="JXG WeChat Formatter" width="96" />
 </p>
 
 <h1 align="center">JXG WeChat Formatter</h1>
-<p align="center"><strong>JXG</strong> · 图文创作助手</p>
-<p align="center">在 Obsidian 中完成微信公众号文章排版、知识卡片导出、图片消息草稿与公众号草稿同步。</p>
+
+<p align="center"><strong>JXG · 觉醒谷</strong> · 图文创作助手</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-2.0.3-8a817c?style=flat-square&labelColor=3f3b38" alt="版本 2.0.3">
+  <img src="https://img.shields.io/badge/license-MIT-8a817c?style=flat-square&labelColor=3f3b38" alt="MIT 协议">
+  <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.14.5-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.14.5 及以上">
+</p>
+
+<p align="center"><a href="./README.en.md">English</a> · 简体中文</p>
+
+<p align="center">在 Obsidian 中完成微信公众号文章排版、知识卡片导出、图片消息草稿与公众号草稿管理。</p>
 
 ---
 
@@ -55,7 +65,7 @@
 - 不内置任何付费 AI 服务或密钥，不调用未授权遥测。
 
 
-### 安装方式
+## 安装方式
 
 本项目使用以下方式之一进行安装：
 

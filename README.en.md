@@ -1,10 +1,20 @@
 <p align="center">
-  <img src="images/icon.png" alt="JXG WeChat Formatter" width="112" />
+  <img src="images/icon.png" alt="JXG WeChat Formatter" width="96" />
 </p>
 
 <h1 align="center">JXG WeChat Formatter</h1>
-<p align="center"><strong>JXG</strong> · Article &amp; Card Creation Assistant</p>
-<p align="center">Format WeChat Official Account articles, export knowledge cards, create image-message drafts, and sync drafts — all inside Obsidian.</p>
+
+<p align="center"><strong>JXG · 觉醒谷</strong> — Article &amp; Card Creation Assistant for Obsidian</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-2.0.3-8a817c?style=flat-square&labelColor=3f3b38" alt="Version 2.0.3">
+  <img src="https://img.shields.io/badge/license-MIT-8a817c?style=flat-square&labelColor=3f3b38" alt="License MIT">
+  <img src="https://img.shields.io/badge/Obsidian-%E2%89%A51.14.5-8a817c?style=flat-square&labelColor=3f3b38" alt="Obsidian 1.14.5 or later">
+</p>
+
+<p align="center">English · <a href="./README.md">简体中文</a></p>
+
+<p align="center">Format WeChat Official Account articles, export knowledge cards, create image-message drafts, and manage drafts — all inside Obsidian.</p>
 
 ---
 
@@ -55,7 +65,7 @@ This plugin focuses exclusively on **WeChat Official Account content production 
 - No paid AI service or key is bundled, and no unauthorized telemetry is called.
 
 
-### Installation
+## Installation
 
 Install the plugin using one of the following methods:
 
